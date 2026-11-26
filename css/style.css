@@ -59,6 +59,23 @@ a:focus {
     color: #176e61;
 }
 
+:where(a:any-link, button):focus-visible {
+    outline: 3px solid #2b6cb0;
+    outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
 /* ===========================
    Intro / Hero Section
 =========================== */
@@ -83,16 +100,24 @@ a:focus {
     width: 100%;
 }
 
+.intro .slogan h1 {
+    margin: 0 0 24px;
+}
+
 .intro .banner-img {
     width: 90%;
     max-width: 1000px;
     height: auto;
-    margin-bottom: 24px;
 }
 
-.intro .slogan h4 {
+.intro .tagline {
     margin: 0 10% 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
     font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: uppercase;
     color: #fff;
     text-shadow: -1px 1px 2px rgba(0, 0, 0, 0.8);
 }
@@ -150,11 +175,27 @@ a:focus {
     color: #f8f8f8;
 }
 
+.button.active {
+    background-color: #666;
+    color: #f8f8f8;
+}
+
 .divider {
     width: 160px;
     margin: 20px auto 50px;
     border: 0;
     border-top: 1px solid #eee;
+}
+
+.table-status {
+    margin: 0 auto 20px;
+    font-size: 15px;
+    color: #666;
+}
+
+.table-status.status-error {
+    color: #b91c1c;
+    font-weight: 400;
 }
 
 /* ===========================
@@ -208,10 +249,13 @@ a:focus {
 }
 
 .btn-circle:hover,
-.btn-circle:focus {
-    outline: 0;
+.btn-circle:focus-visible {
     color: #fff;
     background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-circle:focus-visible {
+    outline-color: #fff;
 }
 
 .btn-circle svg {
@@ -255,6 +299,10 @@ footer p {
 footer a.meetup-link {
     color: #fff;
     text-decoration: underline;
+}
+
+footer a:focus-visible {
+    outline-color: #fff;
 }
 
 footer .page-scroll {

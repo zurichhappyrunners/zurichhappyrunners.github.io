@@ -4,10 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="Zürich Happy Runners — a friendly running community in Zürich. View our Hall of Fame rankings and join us on Meetup.">
 
     <title>Zürich Happy Runners</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2367b0d1'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EZHR%3C/text%3E%3C/svg%3E">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,191 +18,86 @@
     <!-- Theme CSS -->
     <link href="css/style.css" rel="stylesheet">
 
-    <script type="text/javascript">
-
-        var active_table;
-        var update_date;
-
-        function fill_table(data, table_id, is_overall) {
-            var table = document.getElementById(table_id);
-
-            // Empty table (delete all rows except first one)
-            var tableRows = table.getElementsByTagName('tr');
-            for (var x = tableRows.length - 1; x > 0; x--) {
-                table.deleteRow(1);
-            }
-            var allRows = data.split(/\r?\n|\r/);
-            var N = allRows.length;
-
-            previous = -1;
-            last_rank_with_ties = 1;
-            var top10_split_added = false;
-            for (var ii = 1; ii < N - 1; ii++) {
-                var allElem = allRows[ii].split(",");
-                // allElem = [name, num_attended]
-                var runs = parseInt(allElem[1]);
-                if (runs >= 1) {
-                    var row = table.insertRow();
-
-                    if (allElem[1] == previous) {
-                        rank_with_ties = last_rank_with_ties;
-                    }
-                    else {
-                        rank_with_ties = ii;
-                        last_rank_with_ties = ii;
-                    }
-
-                    if (is_overall) {
-                        if (previous !== -1 && Math.floor(runs / 100) < Math.floor(parseInt(previous) / 100)) {
-                            row.className = "section-divider";
-                        }
-                    } else if (!top10_split_added && rank_with_ties > 10) {
-                        row.className = "section-divider";
-                        top10_split_added = true;
-                    }
-
-                    // Position
-                    var cell = row.insertCell();
-                    cell.innerHTML = `${ii}`;
-
-                    // Position with ties
-                    cell = row.insertCell();
-                    cell.innerHTML = `${rank_with_ties}`;
-
-                    // Name
-                    cell = row.insertCell();
-                    cell.innerHTML = allElem[0].substring(1, allElem[0].length - 1);
-
-                    // Runs attended
-                    cell = row.insertCell();
-                    cell.innerHTML = runs;
-                    previous = allElem[1];
-                }
-            }
-        }
-
-        function fill_table_from_CSV(file, table_id, is_overall) {
-            var rawFile = new XMLHttpRequest();
-            rawFile.open("GET", file, true);
-            rawFile.onreadystatechange = function () {
-                if (rawFile.readyState === 4) {
-                    if (rawFile.status === 200 || rawFile.status == 0) {
-                        fill_table(rawFile.responseText, table_id, is_overall)
-                    }
-                }
-            };
-            rawFile.send(null);
-        }
-
-        function loadTable(table_id, upd_date) {
-            // Read CSV and fill in the table
-            fill_table_from_CSV("csv_data/Ranking-" + table_id + "-" + upd_date + ".csv", "displayTable", table_id === "Global");
-            console.log("csv_data/Ranking-" + table_id + "-" + upd_date + ".csv")
-        }
-
-
-        function loadAllTables(date) {
-            active_table = '2026';
-            update_date = date;
-
-            // Format and display the updated date
-            date_parts = update_date.split('-');
-            var d = new Date(date_parts[0], parseInt(date_parts[1]) - 1, date_parts[2]);
-            document.getElementById('dateupdated').innerHTML = d.toDateString();
-
-            // Style button
-            document.getElementById("button_" + active_table).style = "color: #f8f8f8; background-color: #666;";
-
-            // Load data
-            loadTable(active_table, update_date);
-        }
-
-        function click_func(year, last_update) {
-            if (active_table != year) {
-                // Update table
-                if (last_update)
-                    loadTable(year, last_update);
-                else
-                    loadTable(year, update_date);
-
-                // Change button style
-                document.getElementById("button_" + active_table).style = "";
-                document.getElementById("button_" + year).style = "color: #f8f8f8; background-color: #666;";
-
-                // Update variable
-                active_table = year;
-            }
-        }
-
+    <!-- App JS -->
+    <script src="js/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadAllTables('2026-11-20');
+        });
     </script>
 </head>
 
-<body id="page-top" onload="loadAllTables('2026-11-20')">
+<body id="page-top">
 
-<!-- Section: intro -->
-<section id="intro" class="intro">
+<!-- Header / Intro -->
+<header id="intro" class="intro">
     <div class="slogan">
-        <img class="banner-img" src="img/zhr/BannerWeb.png" width="1278" height="200" fetchpriority="high" alt=""/>
-        <h4>WE ARE A GROUP OF FRIENDLY RUNNERS OF ALL LEVELS WHO GATHER FOR FUN</h4>
+        <h1>
+            <img class="banner-img" src="img/zhr/BannerWeb.png" width="1278" height="200" fetchpriority="high" alt="Zürich Happy Runners">
+        </h1>
+        <p class="tagline">WE ARE A GROUP OF FRIENDLY RUNNERS OF ALL LEVELS WHO GATHER FOR FUN</p>
     </div>
     <div class="page-scroll">
-        <a href="#hallfame" class="btn-circle">
+        <a href="#hallfame" class="btn-circle" aria-label="Scroll to Hall of Fame">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7.41 5.59 6 7l6 6 6-6-1.41-1.41L12 10.17 7.41 5.59zm0 6L6 13l6 6 6-6-1.41-1.41L12 16.17l-4.59-4.58z"/>
             </svg>
         </a>
     </div>
-</section>
-<!-- /Section: intro -->
+</header>
 
-<!-- Section: hallfame -->
-<section id="hallfame" class="home-section">
-    <div class="container">
-        <!--Title-->
-        <div class="section-heading">
-            <h2>Hall of Fame</h2>
-            Our most committed members get a special spot in this hall of fame. Come regularly to climb
-            positions!<br> (Updated <span id="dateupdated"></span>)
+<!-- Main / Hall of Fame -->
+<main>
+    <section id="hallfame" class="home-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Hall of Fame</h2>
+                <p>Our most committed members get a special spot in this hall of fame. Come regularly to climb
+                    positions!<br>(Updated <span id="dateupdated"></span>)</p>
+            </div>
+
+            <div class="button-group" role="group" aria-label="Select ranking year">
+                <button type="button" class="button" id="button_2026" data-year="2026" aria-pressed="false">2026</button>
+                <button type="button" class="button" id="button_2025" data-year="2025" data-date="2025-12-29" aria-pressed="false">2025</button>
+                <button type="button" class="button" id="button_2024" data-year="2024" data-date="2025-01-02" aria-pressed="false">2024</button>
+                <button type="button" class="button" id="button_2023" data-year="2023" data-date="2023-12-28" aria-pressed="false">2023</button>
+                <button type="button" class="button" id="button_2022" data-year="2022" data-date="2022-12-31" aria-pressed="false">2022</button>
+                <button type="button" class="button" id="button_2021" data-year="2021" data-date="2021-12-27" aria-pressed="false">2021</button>
+                <button type="button" class="button" id="button_2020" data-year="2020" data-date="2020-10-23" aria-pressed="false">2020</button>
+                <button type="button" class="button" id="button_2019" data-year="2019" data-date="2019-12-31" aria-pressed="false">2019</button>
+                <button type="button" class="button" id="button_2018" data-year="2018" data-date="2018-12-29" aria-pressed="false">2018</button>
+                <button type="button" class="button" id="button_2017" data-year="2017" data-date="12-30-17" aria-pressed="false">2017</button>
+                <button type="button" class="button" id="button_Global" data-year="Global" aria-pressed="false">Overall</button>
+            </div>
+
+            <hr class="divider">
+
+            <p id="table-status" class="table-status" hidden></p>
+
+            <table id="displayTable">
+                <caption id="table-caption" class="visually-hidden">Hall of Fame rankings</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Position</th>
+                        <th scope="col">Meetup Username</th>
+                        <th scope="col">Runs</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
         </div>
-
-        <!--Buttons-->
-        <div class="button-group">
-            <button class="button" id="button_2026" onclick="click_func('2026')">2026</button>
-            <button class="button" id="button_2025" onclick="click_func('2025','2025-12-29')">2025</button>
-            <button class="button" id="button_2024" onclick="click_func('2024','2025-01-02')">2024</button>
-            <button class="button" id="button_2023" onclick="click_func('2023','2023-12-28')">2023</button>
-            <button class="button" id="button_2022" onclick="click_func('2022','2022-12-31')">2022</button>
-            <button class="button" id="button_2021" onclick="click_func('2021','2021-12-27')">2021</button>
-            <button class="button" id="button_2020" onclick="click_func('2020','2020-10-23')">2020</button>
-            <button class="button" id="button_2019" onclick="click_func('2019','2019-12-31')">2019</button>
-            <button class="button" id="button_2018" onclick="click_func('2018','2018-12-29')">2018</button>
-            <button class="button" id="button_2017" onclick="click_func('2017','12-30-17')">2017</button>
-            <button class="button" id="button_Global" onclick="click_func('Global')">Overall</button>
-        </div>
-
-        <!--Divider-->
-        <hr class="divider">
-
-        <!--Table-->
-        <table id="displayTable">
-            <tr>
-                <th>Rank</th>
-                <th>Position</th>
-                <th>Meetup Username</th>
-                <th>Runs</th>
-            </tr>
-        </table>
-    </div>
-</section>
-<!-- /Section: hallfame -->
+    </section>
+</main>
 
 <footer>
     <div id="footer" class="container">
         <p>You can find everything about us in <a class="meetup-link"
-                                                  href="http://www.meetup.com/Zurich-Happy-Runners/"
-                                                  target="_blank">Meetup</a></p>
+                                                  href="https://www.meetup.com/Zurich-Happy-Runners/"
+                                                  target="_blank"
+                                                  rel="noopener noreferrer">Meetup</a></p>
         <div class="page-scroll">
-            <a href="#intro" id="totop" class="btn-circle">
+            <a href="#intro" id="totop" class="btn-circle" aria-label="Back to top">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7.41 18.41 6 17l6-6 6 6-1.41 1.41L12 13.83l-4.59 4.58zm0-6L6 11l6-6 6 6-1.41 1.41L12 7.83l-4.59 4.58z"/>
                 </svg>
